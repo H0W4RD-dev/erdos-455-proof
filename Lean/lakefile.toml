@@ -1,0 +1,82 @@
+name = "convex_primes"
+version = "1.0.0"
+defaultTargets = ["Erdos455"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "Erdos455"
+roots = [
+  "Budget",
+  "Core455",
+  "DirProof000",
+  "DirProof001",
+  "DirProof002",
+  "DirProof003",
+  "DirProof004",
+  "DirProof005",
+  "DirProof006",
+  "DirProof007",
+  "DirProof008",
+  "DirProof009",
+  "DirProof010",
+  "DirProof011",
+  "DirProof012",
+  "DirProof013",
+  "DirProof014",
+  "DirProof015",
+  "DirProof016",
+  "DirProof017",
+  "DirProof018",
+  "DirProof019",
+  "DirProof020",
+  "DirProof021",
+  "DirProof022",
+  "DirProof023",
+  "DirProof024",
+  "DirProof025",
+  "DirProof026",
+  "DirProof027",
+  "DirProof028",
+  "DirProof029",
+  "DirProof030",
+  "DirProof031",
+  "DirProof032",
+  "DirProof033",
+  "DirProof034",
+  "DirProof035",
+  "DirProof036",
+  "DirProof037",
+  "DirProof038",
+  "DirProof039",
+  "DirProof040",
+  "DirProof041",
+  "DirProof042",
+  "DirProof043",
+  "DirProof044",
+  "DirProof045",
+  "DirProof046",
+  "DirProof047",
+  "Extend",
+  "FullBand",
+  "OAI.NumberTheory.DirichletL.Nonvanishing",
+  "QuantScales",
+  "Quantitative",
+  "Rate",
+  "Reciprocal",
+  "SharpCurves",
+  "SharpResult",
+  "SharperArcs",
+  "Sixteenth",
+  "Theorem455",
+  "Tune",
+  "UniformCut",
+  "WideLists"
+]
+moreLeanArgs = ["-j3", "-s65536"]
+
+[lean_lib.leanOptions]
+autoImplicit = false

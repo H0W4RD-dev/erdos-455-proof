@@ -1,0 +1,9 @@
+Bounty.uniform_sixteenth :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ (q : ℕ → ℕ),
+      (∀ i < N, q i < q (i + 1)) →
+        (∀ i ≤ N, Nat.Prime (q i)) →
+          (∀ (i : ℕ), i + 2 ≤ N → q (i + 1) - q i ≤ q (i + 2) - q (i + 1)) →
+            ↑N ^ 2 * Real.log (Real.log ↑N) ^ (1 / 16) < ↑(q N)
+'Bounty.uniform_sixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounty.via_sixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]

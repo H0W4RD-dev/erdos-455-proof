@@ -1,0 +1,3 @@
+Reachable kernel declarations = 127490, Bounty = 1494, OAI = 24790
+Axioms by body traversal = [propext, Classical.choice, Quot.sound]
+No use of the source theorem, missing constants or unsafe declarations

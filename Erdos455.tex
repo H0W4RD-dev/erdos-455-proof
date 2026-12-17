@@ -1,0 +1,715 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[letterpaper,hmargin=1.07in,top=1.07in,bottom=1.08in,footskip=19pt]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Superquadratic growth of sequences of primes with nondecreasing gaps},
+ pdfauthor={Will Howe, Grant Huffman, Jensen Kohlmeyer, Liam Kruer},
+ pdfsubject={Erdős problem 455},
+ pdfkeywords={prime sequences, convexity, entropy, determinant method, sieve}}
+\makeatletter
+\def\ps@paper{\let\@mkboth\@gobbletwo
+ \let\@oddhead\@empty\let\@evenhead\@empty
+ \def\@oddfoot{\hfil\normalfont\fontsize{8}{10}\selectfont\thepage\hfil}
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{paper}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt plus 1pt minus .6pt}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\predisplaypenalty=10000
+\brokenpenalty=6000
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\II}{\mathsf I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\avp}{\mathop{\mathbb E}\displaylimits_{p\in\cP}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\emailaddr}[1]{\href{mailto:#1}{\texttt{#1}}}
+\begin{document}
+\thispagestyle{paper}
+\begingroup
+\centering
+\setlength{\parskip}{0pt}
+{\fontsize{17}{24}\selectfont\bfseries
+ Superquadratic growth of sequences\\
+ of primes with nondecreasing gaps\par}
+\vspace{14pt}
+Will Howe\hspace{2.3em}Grant Huffman\hspace{2.3em}Jensen Kohlmeyer\hspace{2.3em}Liam Kruer\par
+\endgroup
+\vspace{4pt}
+\begingroup
+\small
+\leftskip=.5in \rightskip=.5in
+\textsc{Abstract.}\enspace
+We prove that $q_n/n^2\to\infty$ for every strictly increasing sequence of primes $(q_n)$ with nondecreasing gaps. This answers Erd\H os problem~455. More precisely, the bound \mbox{$q_N>N^2(\log\log N)^{1/16}$} holds uniformly for all sufficiently long finite sequences $q_0,\ldots,q_N$ of this kind. We compare the entropy of the second differences with the information they reveal about a prime and its next gap modulo small primes. The key estimate counts affine lines that meet a set of residue pairs too rarely. Its proof combines sampling at two scales, the determinant method and a sieve for quadratic polynomials.
+\par\endgroup
+\vspace{1pt}
+
+Let $q_0<q_1<\cdots$ be primes with $q_{i+2}-q_{i+1}\ge q_{i+1}-q_i$ for all $i\ge0$. Richter~\cite{richter} proved that $\liminf_{n\to\infty}q_n/n^2>0$. Erd\H os and Graham~\cite[pp.~90--91]{eg} asked whether the quotient must tend to infinity. We prove a uniform finite bound.
+
+\begin{theorem}\label{main}
+There is an absolute $N_0$ such that, whenever $N\ge N_0$ and $q_0<\cdots<q_N$ are primes with nondecreasing successive gaps,
+\[
+                     q_N>N^2(\log\log N)^{1/16}.
+\]
+\end{theorem}
+
+Applying Theorem~\ref{main} to each initial segment gives $\lim_{n\to\infty}q_n/n^2=+\infty$. Equal consecutive gaps are allowed throughout.
+
+\textbf{Outline.}
+Long runs of equal gaps force many prime divisors of the common gap. This limits repetitions of $d_i=q_{i+1}-q_i$. If $q_N$ is small, however, the second differences have small mean and hence small entropy. We compare these facts by adapting the entropy argument for walks on Gaussian primes in~\cite{walks}. A short block of second differences and two offsets rule out many possibilities for $(d_i,q_i)$ modulo a prime $p$. For most primes in each selected dyadic interval, only $O(p^{0.91})$ of the $p^2$ possibilities are ruled out too rarely. The saving below $p$ matters because the gap alone contributes about $\log p$ units of entropy on average.
+
+Each possibility corresponds to an affine line. The central step is to test many lines at once on a common random sample of a short segment. The sample leaves enough freedom in the choice of the segment's initial point to apply a second estimate on a longer interval. We prove the requisite distribution estimates by the determinant method. A sieve excludes concentration on quadratic graphs, using the zero-free half-plane for Dirichlet $L$-functions in~\cite[Theorem~1.1]{qrh}.
+
+\section{A local estimate for the prime sequence}\label{setup}
+
+Suppose, to the contrary, that there are arbitrarily large $N$ for which a sequence as in Theorem~\ref{main} satisfies $q_N\le N^2L^{1/16}$, where
+\[
+       M=\log N,\qquad L=\log M.
+\]
+All logarithms are natural. Intervals of indices consist of integers, and sums over times $r<t$ start at $r=0$. Write
+\[
+       d_i=q_{i+1}-q_i,\qquad c_i=d_{i+1}-d_i\ge0.
+\]
+Choose $i$ uniformly from $I=[N/4,N/2]$. All shifts of $i$ used below are $N^{o(1)}$. On the larger interval $I^*=[N/5,3N/4]$ we have
+\begin{equation}\label{central}
+    N/5<q_i\le N^3,\qquad 1\le d_i\le 4NL^{1/16},
+    \qquad \sum_{i\in I^*} c_i\ll NL^{1/16}.
+\end{equation}
+Indeed $q_i\ge i+2$ and $(N-i)d_i\le q_N-q_i$. Since $d_{\lfloor3N/4\rfloor+1}\ll NL^{1/16}$, telescoping gives the last bound. In particular $\E_i c_{i+t}\ll L^{1/16}$ uniformly for our shifts.
+
+Every gap value occurs $O(M)$ times in $I^*$. Its occurrences are consecutive by monotonicity. A run of at least $\lceil 4M\rceil$ equal gaps gives an arithmetic progression of primes larger than $4M$. Every prime $p\le4M$ must divide the common gap, since otherwise the first $p$ terms include a multiple of $p$. The product of these primes is $N^{4+o(1)}$ by the prime number theorem, contradicting~\eqref{central}.
+
+\subsection{Scales and offsets}
+For each $Y=2^j$ in the range
+\begin{equation}\label{bands}
+                  \exp((\log L)^2)\le Y\le M^{1/2}
+\end{equation}
+let $\cP=\cP_j$ consist of the primes in $(Y/2,Y]$. For this band of primes set
+\begin{equation}\label{parameters}
+ \begin{aligned}
+    B&=\lfloor\exp(Y^{0.10})\rfloor,\qquad & b&=\lfloor\exp(Y^{0.001})\rfloor,\\
+    J&=2^{\lfloor 0.11j\rfloor}, & m&=\lfloor Y^{0.91}\rfloor .
+ \end{aligned}
+\end{equation}
+Thus $J\asymp Y^{0.11}$, $J=o(b)$, $b=o(B)$ and $B=N^{o(1)}$. All estimates for a single band are uniform over~\eqref{bands}, the sequence and the indicated indices as $N\to\infty$.
+
+Define the offsets at $i$ by
+\begin{equation}\label{offset}
+ \begin{aligned}
+     S_i(t)&=d_{i+t}-d_i=\sum_{r<t}c_{i+r},\\
+     H_i(t)&=q_{i+t}-q_i-td_i=\sum_{r<t}(t-1-r)c_{i+r}.
+ \end{aligned}
+\end{equation}
+For a fixed $i$ we abbreviate these by $S(t),H(t)$ and write $S^u(r)=S_{i+u}(r)$ and $H^u(r)=H_{i+u}(r)$. In particular
+\begin{equation}\label{center}
+   S(u+r)=S(u)+S^u(r),\qquad H(u+r)=H(u)+rS(u)+H^u(r).
+\end{equation}
+
+We chose $\log B=o(J)$ to make the entropy of these offsets negligible per block entry. The scale $b$ will let us record about $(Y/m)(\log Y)^2$ shorter shifts at once in~\eqref{records}.
+
+\subsection{Admissible origins}
+Call $i$ \emph{admissible} for this band if $S(4B)\le BL^2$. By~\eqref{central} and Markov's inequality, the probability of failure is $O(L^{1/16-2})$. At an admissible $i$ retain the set of times
+\begin{equation}\label{retained}
+   A=\{0\le t<2B : S^t(h)\le L^4h\ \text{for every }1\le h\le 2B\}.
+\end{equation}
+At most $B/L^2$ times are lost. Indeed, at the first omitted time $t$ choose an offending length $h$, cover $[t,t+h)$ and repeat at the first omitted time still uncovered. The resulting intervals are disjoint in $[0,4B)$. Their total sum of second differences is at most $BL^2$ and exceeds $L^4$ times their total length if any interval occurs. We will use
+\begin{equation}\label{hbound}
+       0\le H^t(h)\le L^4h^2\qquad(t\in A,\ 1\le h\le 2B).
+\end{equation}
+
+\subsection{The divisibility test}
+For $p\in\cP$ and $0\le t<B$, reject a pair $(v,x)\in\F_p^2$ if
+\begin{equation}\label{reject}
+       x+(t+a)v+H(t+a)=0\pmod p
+                  \quad\text{for some }0\le a<J.
+\end{equation}
+For every $i\in I$ the actual pair $(d_i,q_i)\bmod p$ survives, since $q_{i+t+a}$ is prime and exceeds $p$.
+
+\begin{proposition}\label{test}
+Fix an admissible $i$ and choose $t$ uniformly in $[0,B)$. For all but $o(|\cP|)$ primes $p\in\cP$, fewer than $m$ pairs in $\F_p^2$ have rejection probability below $0.89J/p$.
+\end{proposition}
+
+Section~\ref{entropy} deduces Theorem~\ref{main} from Proposition~\ref{test}. Section~\ref{local} reduces the proposition to two bounds on residue distributions, proved in Sections~\ref{sieve} and~\ref{determinant}.
+
+\section{Information in the second differences}\label{entropy}
+
+We use Shannon entropy $\HH$ with natural logarithms and conditional mutual information
+\[
+       \II(X;D\mid Z)=\HH(D\mid Z)-\HH(D\mid X,Z).
+\]
+Order the primes in the union of the bands by increasing size and put
+\[
+     X_p=(d_i,q_i)\bmod p,\qquad O_p=(X_r)_{r<p},
+\]
+where $r$ runs over earlier selected primes. Write $\pi_o$ for the law of $X_p$ given $O_p=o$.
+
+\subsection{Mass outside the exceptional sets}
+For each $i,p$ let $\mathcal B_{i,p}$ consist of the pairs rejected with probability less than $0.89J/p$. Call $(i,p)$ bad if $i$ is inadmissible or $|\mathcal B_{i,p}|\ge m$. For bad pairs enlarge $\mathcal B_{i,p}$ to the entire plane. Define
+\[
+   \eta_p=\Prob_i((i,p)\text{ is bad}),\qquad
+   \beta_p=\E_i\big[\pi_{O_p(i)}(\F_p^2\setminus \mathcal B_{i,p})\big].
+\]
+By Proposition~\ref{test} and the estimate for inadmissible origins, $\avp\eta_p=o(1)$ in every band. In the definition of $\beta_p$, the index $i$ fixes both the set and the conditional law. Equivalently, we draw a second index independently from the same $O_p$-class and ask whether its state lies outside the first index's exceptional set.
+
+For a good pair $(i,p)$ put $\alpha=\pi_{O_p(i)}(\F_p^2\setminus \mathcal B_{i,p})$. Recording membership in $\mathcal B_{i,p}$ and then the state gives
+\[
+   \HH(\pi_{O_p(i)})\le \log 2+(1-\alpha)\log m+2\alpha\log p .
+\]
+On a bad pair use $2\log p$. Averaging, since $m\le(2p)^{0.91}$, gives
+\begin{equation}\label{entropylist}
+ \HH(X_p\mid O_p)\le \big(0.91+1.09(\beta_p+\eta_p)\big)\log p+O(1).
+\end{equation}
+The argument allows $\mathcal B_{i,p}$ to vary within a single $O_p$-class.
+
+Let $P$ be the product of any initial segment of the selected primes. By~\eqref{bands}, $\log P\ll M^{1/2}$, so $P<N$ for large $N$. Every residue of $d_i$ modulo $P$ occurs at most $O((NL^{1/16}/P+1)M)$ times by~\eqref{central} and the bound on runs. The entropy of a distribution is at least the negative logarithm of its largest atom. Thus the chain rule and the Chinese remainder theorem give
+\begin{equation}\label{aggregate}
+ \sum_{p\mid P}\HH(X_p\mid O_p)
+    =\HH((X_p)_{p\mid P})\ge \HH(d_i\bmod P)\ge \log P-O(L).
+\end{equation}
+Combining~\eqref{entropylist} and~\eqref{aggregate}, for some absolute $C$ and every initial segment we have
+\[
+ \sum_{p\mid P}\left(\beta_p+\eta_p-\frac{9}{109}\right)\log p
+                     \ge -C\left(L+\sum_{p\mid P}1\right).
+\]
+Apply partial summation with decreasing weights $1/(p\log p)$. The error is
+\[
+  O\left(\frac{L}{p_{\min}\log p_{\min}}+
+           \sum_p\frac{1}{p\log p}\right)=o(1),
+\]
+where $p_{\min}$ is the first selected prime. By Mertens' theorem and~\eqref{bands}, the reciprocal sum over all selected primes is $\log L-2\log\log L+O(1)$. Since primes within a band differ by a factor of at most two and $\avp\eta_p=o(1)$ uniformly, $\sum_p\eta_p/p=o(\log L)$. This gives
+\begin{equation}\label{mass}
+             \sum_p\frac{\beta_p}{p}\ge
+                  \left(\frac{9}{109}-o(1)\right)\log L .
+\end{equation}
+
+\subsection{Information from divisibility}
+Write $C_n(i)=(c_i,\ldots,c_{i+n-1})$. For each band take $t$ uniform in $[0,B)$, independently of $i$, and observe
+\[
+                 D_j=(t,S_i(t),H_i(t),C_J(i+t)).
+\]
+The same observation determines the rejection set $R_p(D_j)$ for every $p\in\cP_j$. Indeed, the block gives $H^t(a)$ for $a<J$, so~\eqref{center} gives every offset in~\eqref{reject}.
+
+Given $O_p=o$ and $D_j=w$, the posterior law $\nu$ of $X_p$ is supported outside $R_p(w)$. Normalizing $\pi_o$ on that complement and using nonnegativity of relative entropy, we obtain
+\[
+  \sum_{\nu(x)>0}\nu(x)\log\frac{\nu(x)}{\pi_o(x)}
+       \ \ge\ -\log(1-\pi_o(R_p(w)))\ \ge\ \pi_o(R_p(w)).
+\]
+The mean of the left side is $\II(X_p;D_j\mid O_p)$. For each fixed $i$, averaging the right side over $t$ counts each state outside $\mathcal B_{i,p}$ with probability at least $0.89J/p$. Hence
+\[
+   \II(X_p;D_j\mid O_p)\ge
+   \E_{i,t}\big[\pi_{O_p(i)}(R_p(D_j))\big]\ge\frac{0.89J}{p}\,\beta_p .
+\]
+Let $U_j=(X_p)_{p\in\cP_j}$ and $Z_j$ be the tuple of states through band $j$, starting with the empty tuple before the first band. Denote the length in band $j$ by $J_j$. Summing by the chain rule within each band and using~\eqref{mass} gives
+\begin{equation}\label{lower}
+   \sum_j\frac{\II(U_j;D_j\mid Z_{j-1})}{J_j}
+       \ge\left(0.89\cdot\frac{9}{109}-o(1)\right)\log L.
+\end{equation}
+
+\subsection{Moving the observation to the origin}
+For a nonnegative integer random variable $V$, comparison with a geometric distribution of the same mean gives
+$\HH(V)\le 1+\log(1+\E V)$. Thus
+\begin{equation}\label{curventropy}
+            \HH(c_i)\le \tfrac1{16}\log L+O(1).
+\end{equation}
+For fixed $t<B$, put $F_t=(S_i(t),H_i(t))$. Its coordinate means are $O(BL^{1/16})$ and $O(B^2L^{1/16})$ by~\eqref{central} and~\eqref{offset}. Consequently $\HH(F_t)=O(\log B)$.
+
+Use a prime on a variable to indicate evaluation at $i+t$ and set $V=C_J(i+t)$. Given $F_t$, the transformation
+\[
+                 \Phi_t(v,x)=(v+S_i(t),x+tv+H_i(t))
+\]
+is a bijection from unshifted to shifted states modulo each prime. It follows that
+\begin{align*}
+  \II(U_j;F_t,V\mid Z_{j-1})
+    &\le \HH(F_t)+\II(U'_j;V\mid Z'_{j-1},F_t)\\
+    &\le 2\HH(F_t)+\II(U'_j;V\mid Z'_{j-1}).
+\end{align*}
+For the second inequality, bound the conditional information by $\II(U'_j;V,F_t\mid Z'_{j-1})$ and expand with $V$ first.
+
+Each joint entropy in the last term changes by $O((B/N)\log N)$ upon removing the shift. Indeed, couple the uniform laws on $I+t$ and $I$ to agree on their overlap. The disagreement probability is $\delta=t/|I|$. Given either coupled value of a function of the index, we can specify the other by recording the disagreement bit and, on disagreement, the index. The entropy change in either direction is therefore at most
+\[
+           -\delta\log\delta-(1-\delta)\log(1-\delta)+\delta\log|I|
+                \ll (B/N)\log N ,
+\]
+with $0\log 0=0$. Averaging over the independent $t$ now gives
+\begin{equation}\label{transport}
+ \II(U_j;D_j\mid Z_{j-1})
+     \le\II(U_j;C_J(i)\mid Z_{j-1})+O(\log B).
+\end{equation}
+After division by $J_j$ the errors sum to $o(1)$, since the dyadic sum of $Y^{-0.01}$ over~\eqref{bands} is $o(1)$.
+
+\subsection{Summing over the bands}
+For a tuple $Z$ of initial states put
+\[
+              f_Z(n)=\frac{\HH(C_n(i)\mid Z(i))}{n}.
+\]
+If $n,n'\in\{1\}\cup\{J_j\}_j$ and $n\mid n'$, then
+\begin{equation}\label{block}
+             f_Z(n')\le f_Z(n)+O(N^{-1+o(1)}).
+\end{equation}
+To see this, split $C_{n'}(i)$ into blocks of length $n$. The initial states and all preceding blocks determine the states at the start of the next block by~\eqref{offset}. In the entropy chain rule we may therefore bound each term above by conditioning only on these shifted states. The same coupling removes each shift at cost $O((n'/N)\log N)$ per block, proving~\eqref{block}.
+
+The unshifted information in~\eqref{transport} divided by $J_j$ is
+\[
+             f_{Z_{j-1}}(J_j)-f_{Z_j}(J_j).
+\]
+Since consecutive $J_j$ are nondecreasing powers of two, the positive term at the next band is at most $f_{Z_j}(J_j)+O(N^{-1+o(1)})$. There are $O(L)$ bands. The first positive term is at most $\HH(c_i)+o(1)$ by~\eqref{block} with $n=1$. Telescoping and using~\eqref{curventropy} now gives
+\begin{equation}\label{upper}
+       \sum_j\frac{\II(U_j;D_j\mid Z_{j-1})}{J_j}
+           \le \tfrac1{16}\log L+O(1).
+\end{equation}
+This contradicts~\eqref{lower} because $0.89\cdot9/109>1/16$. It remains to prove Proposition~\ref{test}.
+
+\section{Counting affine lines by sampling at two scales}\label{local}
+
+Fix a band and an admissible origin $i$. For a measure $\nu$ of mass at most one on $\F_p^2$, write $T(\nu)=\sum_z\nu(z)^{3/2}$. We need the following estimates for arbitrary large subsets of the retained times. The freedom to choose the subset will let us condition on a short sample.
+
+\begin{lemma}[Residue distributions]\label{dispersion}
+Take either $W=B$ and $u=0$, or $W=b$ and $u\in A\cap[0,B)$. Put $\lambda=\log W$. Let $\mathcal T$ be any subset of
+\[
+             \{0\le r<W:u+r\in A\}
+              \quad\text{with}\quad
+             |\mathcal T|\ge W\exp(-\lambda^{0.93}).
+\]
+Choose $r$ uniformly from $\mathcal T$, and let $\nu_p$ be the law of $(r,H^u(r))\bmod p$. Then
+\begin{equation}\label{moment}
+                    \avp T(\nu_p)\ll\lambda/Y .
+\end{equation}
+If $W=B$ and $\sigma_p$ is the law of $S(r)\bmod p$, then also
+\begin{equation}\label{collision}
+                  \avp\sum_z\sigma_p(z)^2\ll\lambda/Y .
+\end{equation}
+\end{lemma}
+
+We prove Lemma~\ref{dispersion} in Section~\ref{determinant}. In this section we show how the two bounds imply Proposition~\ref{test}.
+
+\subsection{Separating successive hits}
+The pair $(v,x)$ represents the line $z+rv+x=0$ in $\F_p^2$. A hit at time $s$ means that $(s,H(s))$ lies on this line modulo $p$. To count disjoint events in~\eqref{reject}, define
+\[
+  T_p=\bigcup_{1\le h\le J}\{-a/h\bmod p : a\in\Z,\ 0\le a\le L^4h^2\}.
+\]
+Since $J<p$, division by $h$ is legitimate. By~\eqref{bands} and~\eqref{parameters}, $|T_p|\ll L^4J^3\le Y^{0.34}$. Call a hit \emph{protected} if $s\in A\cap[0,B)$ and $v+S(s)\notin T_p$.
+
+A protected hit precludes another hit on the same line at $s+h$ for $1\le h\le J$. Indeed, subtracting the two line equations and using~\eqref{center} would give
+\[
+                    h(v+S(s))+H^s(h)=0\pmod p.
+\]
+Since $0\le H^s(h)\le L^4h^2$ by~\eqref{hbound}, this would put $v+S(s)$ in $T_p$.
+
+\begin{lemma}\label{individual}
+For all but $o(|\cP|)$ primes $p\in\cP$, at least $p^2-m+1$ of the lines have $0.90B/p$ or more protected hits.
+\end{lemma}
+
+\begin{proof}[Deduction of Proposition~\ref{test} from Lemma~\ref{individual}]
+Fix a line outside the exceptions. For each $0\le a<J$, shifting by $a$ omits only the first $a$ possible hit times. Hence for $t$ uniform in $[0,B)$,
+\[
+       \Prob_t(\text{a protected hit at }t+a)
+             \ge \frac{0.90}{p}-\frac{J}{B}\ge\frac{0.89}{p}.
+\]
+The $J$ events are disjoint and each implies rejection. Summing proves the proposition.
+\end{proof}
+
+Let $\cF$ be the set of primes in the band for which at least $m$ lines have fewer than $0.90B/p$ protected hits. At every $p\in\cF$ fix a set $\Gamma_p$ of exactly $m$ such lines before making any random choices. We will prove $|\cF|/|\cP|=o(1)$.
+
+On a short interval, most lines receive close to the expected number of hits. The difficulty is that all $m$ chosen lines might be exceptional. As the short interval moves, the parameters of the chosen lines change together by an affine map. We first bound the set of maps that can send many of these lines into the exceptional set.
+
+\subsection{Lines on a short interval}
+Choose the start of the short interval from
+\[
+  \cU=\{u\in A\cap[0,B-b] : |\{0\le r<b:u+r\in A\}|\ge0.999b\}.
+\]
+We have $|\cU|=(1-o(1))B$. Indeed, each time discarded in~\eqref{retained} accounts for at most $b$ missing pairs $(u,r)$, and $b=o(B)$.
+
+At $u\in\cU$, give each $0\le r<b$ mass $1/b$. Keep only $u+r\in A$, and let $\mu_{u,p}$ be the resulting measure on $(r,H^u(r))\bmod p$, without renormalizing. We retain the value $S^u(r)$ as a mark on each sample, allowing different marks at the same point. Applying~\eqref{moment} at scale $b$ to the retained times yields
+\[
+                        \avp T(\mu_{u,p})\ll Y^{-0.999}.
+\]
+Remove all samples at each point whose mass exceeds $p^{-2+0.01}$. The mass removed is at most $p^{1-0.005}T(\mu_{u,p})$, with mean $O(Y^{-0.004})$ over the primes. Call $(u,p)$ regular if the remaining measure $\mu$ has mass $M_0\ge0.998$. For each $u\in\cU$ all but $o(|\cP|)$ primes are regular.
+
+Fix a regular pair. If $w(v,x)$ is the $\mu$-mass of a line, then
+\begin{equation}\label{variance}
+        \sum_{v,x}\big(w(v,x)-M_0/p\big)^2
+                \le p\sum_z\mu(z)^2\le p^{-1+0.01}.
+\end{equation}
+Indeed each point belongs to $p$ lines and two distinct points belong together to at most one. Thus $\sum w=pM_0$ and $\sum w^2\le M_0^2+p\sum_z\mu(z)^2$. By~\eqref{variance}, at most $O(p^{1+0.01})$ lines have mass below $0.99/p$.
+
+For each line $(v,x)$ now omit the samples with $v+S^u(r)\in T_p$, obtaining mass $w_*(v,x)$. The total loss summed over all lines is at most $|T_p|$. Each sample affects at most $|T_p|$ slopes and one intercept per slope. Thus at most $100p|T_p|$ lines lose more than $0.01/p$. We have proved that
+\begin{equation}\label{lineexceptions}
+     E_{u,p}=\{(v,x):w_*(v,x)<0.98/p\}
+                 \quad\text{satisfies}\quad |E_{u,p}|\ll Y^{1.34}.
+\end{equation}
+
+\subsection{Changing the origin}
+For $(\tau,s,h)\in\F_p^3$ let
+\[
+                   g_{\tau,s,h}(v,x)=(v+s,x+\tau v+h).
+\]
+By~\eqref{center} the change of origin from $0$ to $u$ acts on the line parameters by
+\begin{equation}\label{actual}
+                     g_u=g_{u,S(u),H(u)}\pmod p.
+\end{equation}
+Each $g_{\tau,s,h}$ is a shear followed by a translation. Given $p\in\cF$ and $u\in\cU$, say that $r\in[0,b)$ counts for $g$ if $u+r\in A$ and some $(v',x')\in g\Gamma_p$ satisfies
+\begin{equation}\label{counts}
+      H^u(r)+rv'+x'=0\pmod p,\qquad v'+S^u(r)\notin T_p .
+\end{equation}
+This definition uses all retained samples. If $(u,p)$ is regular and $|g\Gamma_p\cap E_{u,p}|<0.03m$, then
+\begin{equation}\label{union}
+ \Prob_{r<b}(r\text{ counts for }g)
+       \ge 0.97m\frac{0.98}{p}-\binom m2 p^{-2+0.01}
+       \ge \frac{0.95m}{p}.
+\end{equation}
+The first inequality follows from~\eqref{lineexceptions} and two-term inclusion-exclusion for $\mu$. Two distinct image lines meet in at most one point, of mass at most $p^{-2+0.01}$. Restoring discarded samples can only increase the probability. The second inequality uses $mp^{-1+0.01}=o(1)$.
+
+\begin{lemma}[Covering the exceptional maps]\label{cover}
+Let $\Gamma,E\subseteq\F_p^2$ have $|\Gamma|=m$ and $|E|\ll Y^{1.34}$. There exist $D\subseteq\F_p$ and $F\subseteq\F_p^2$ with
+\[
+               |D|\ll Y^{0.89},\qquad |F|\ll Y^{1.79}
+\]
+such that $|g_{\tau,s,h}\Gamma\cap E|\ge0.03m$ implies $s\in D$ or $(\tau,h)\in F$.
+\end{lemma}
+
+\begin{proof}
+Write $\Gamma_v,E_v$ for the sets of second coordinates above $v$. With $s$ fixed, the number of possible matches before imposing the equation on second coordinates is
+\[
+         R(s)=\sum_v|\Gamma_v|\,|E_{v+s}|,\qquad
+         \sum_s R(s)=m|E|.
+\]
+Take $D=\{s:R(s)>mY^{0.45}\}$. Then $|D|\le |E|Y^{-0.45}\ll Y^{0.89}$.
+
+If $s\notin D$, a given map matches at most
+$\min(|\Gamma_v|,|E_{v+s}|)\le\sqrt{R(s)}=o(m)$ pairs above any one $v$. Thus a map with at least $0.03m$ matches gives $\gg m^2$ ordered pairs of matches with distinct source slopes. Each ordered pair determines $\tau,h$ uniquely, since the two equations $x'-x=\tau v+h$ have distinct $v$. There are at most $R(s)^2$ ordered pairs to consider. Let $\mathcal G$ be the set of such maps with $s\notin D$. We obtain
+\[
+       |\mathcal G|\ll\sum_{s\notin D}\frac{R(s)^2}{m^2}
+       \le Y^{0.45}|E|\ll Y^{1.79}.
+\]
+Projecting their parameters onto the $(\tau,h)$ coordinates gives $F$.
+\end{proof}
+
+\subsection{One sample for all origins and primes}
+Choose $K=\lceil Y^{0.09}(\log Y)^2\rceil$ independent uniform times $r_1,\ldots,r_K$ in $[0,b)$. Use the same times for every $u$ and $p$. At each $u\in\cU$ record the integers
+\[
+    \mathcal R(u)=\big(H^u(r_k),S^u(r_k),\one_{\{u+r_k\in A\}}\big)_{1\le k\le K}.
+\]
+For $p\in\cF$ a map $g$ \emph{passes} if at most a fraction $0.92m/p$ of the sample counts for it. For fixed sample times and $p$, this decision is determined by $\mathcal R(u)$, since $\Gamma_p$ was fixed in advance.
+
+For $p\in\cF$ call $(u,p)$ successful if it is regular and every passing map satisfies $|g\Gamma_p\cap E_{u,p}|\ge0.03m$. At a regular pair a map with fewer matches has independent count indicators of mean at least $0.95m/p$ by~\eqref{union}. The multiplicative Chernoff bound gives a probability of passing of at most $\exp(-cKm/p)$ for some absolute $c>0$.
+
+Summing over $p^3$ maps still gives $o(1)$, since $Km/p\gg(\log Y)^2$. Including the irregular pairs, we obtain
+\begin{equation}\label{failure}
+     \Prob_{u,p,\,\mathrm{sample}}(p\in\cF,\ (u,p)\text{ is unsuccessful})=o(1),
+\end{equation}
+where $u,p$ are uniform on $\cU,\cP$ and independent of each other and the sample.
+
+Fix any realization of the sample times. Since $u\in A$, for $r<b$ we have $0\le S^u(r)\le L^4 b$ and $0\le H^u(r)\le L^4 b^2$. The number of distinct records is at most
+\begin{equation}\label{records}
+   \exp\big(O(K\log b)\big)
+   =\exp\big(O(Y^{0.091}(\log Y)^2)\big)
+   =\exp\big(o((\log B)^{0.93})\big).
+\end{equation}
+Here $\log b\gg\log L$ and $(\log B)^{0.93}\sim Y^{0.093}$. Partition $\cU$ into classes of equal record. By~\eqref{records}, classes with fewer than $B\exp(-(\log B)^{0.93})$ members contain $o(B)$ origins in total.
+
+Fix one of the larger classes. For each $p\in\cF$ at which the class has a successful member, choose one such member $u_0$. Apply Lemma~\ref{cover} to $\Gamma_p$ and $E_{u_0,p}$, obtaining $D_p,F_p$. All members of the class have the same passing maps. Thus this one choice covers the passing maps of the whole class, even though $E_{u,p}$ can vary with $u$. For all other primes take $D_p,F_p$ empty.
+
+We now use the uniform law on the \emph{entire} class. This choice keeps the set of origins independent of the prime. Let $\sigma_p$ and $\nu_p$ denote the laws of $S(u)$ and $(u,H(u))$ modulo $p$. Lemma~\ref{dispersion} applies at scale $B$, since the class is a subset of $A\cap[0,B)$ of the required size. Cauchy--Schwarz and H\"older's inequality, first on residues and then on primes, give
+\begin{align*}
+   \avp\Prob_u(S(u)\in D_p)
+    &\le\avp\left(|D_p|\sum_z\sigma_p(z)^2\right)^{1/2}
+       \ll (Y^{0.89}Y^{-0.90})^{1/2}=o(1),\\
+   \avp\Prob_u((u,H(u))\in F_p)
+    &\le\avp |F_p|^{1/3}T(\nu_p)^{2/3}
+       \ll Y^{1.79/3}(Y^{-0.90})^{2/3}=o(1).
+\end{align*}
+By~\eqref{actual}, these events cover every successful pair for which $g_u$ passes. Averaging over classes, restoring the small classes, and then averaging over samples using~\eqref{failure}, we obtain
+\begin{equation}\label{passes}
+              \Prob_{u,p,\,\mathrm{sample}}(p\in\cF,\ g_u\text{ passes})=o(1).
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{individual}]
+Fix $p\in\cF$. For $g_u$, a retained sample satisfies~\eqref{counts} precisely when some member of $\Gamma_p$ has a protected hit at $u+r$. Indeed,~\eqref{center} gives
+\begin{align*}
+     H^u(r)+r(v+S(u))+x+uv+H(u)&=H(u+r)+(u+r)v+x,\\
+                        v+S(u)+S^u(r)&=v+S(u+r).
+\end{align*}
+For uniform $u\in\cU$ and $r\in[0,b)$ each time $s=u+r$ lies in $[0,B)$ and has probability at most $1/|\cU|$. By the choice of $\Gamma_p$, the expected fraction of samples counting for $g_u$ is at most
+\[
+                  \frac{B}{|\cU|}\frac{0.90m}{p}\le\frac{0.91m}{p}.
+\]
+By Markov's inequality, $g_u$ passes with probability at least $1-0.91/0.92$ for each $p\in\cF$. Averaging over the primes and using~\eqref{passes} gives $|\cF|/|\cP|=o(1)$.
+\end{proof}
+
+\section{A sieve for quadratic graphs}\label{sieve}
+
+We turn to Lemma~\ref{dispersion}. If the points $(r,H^u(r))$ agree with a quadratic graph at many retained times, then at many of those times a short block of nearby primes is described by a small family of polynomial patterns. We sieve all the entries of each pattern together.
+
+For either scale $W$ in Lemma~\ref{dispersion}, with $\lambda=\log W$, we have
+\begin{equation}\label{rates}
+  L^D=o(\lambda)\ \text{for every fixed }D>0,\qquad
+  \lambda\le M^{0.05},\qquad \log Y\le L,\qquad Y,M=W^{o(1)}.
+\end{equation}
+Indeed $\log\lambda\ge 0.001(\log L)^2+o(1)$ even for $W=b$. We use the sieve limits
+\[
+                      y=M^{100},\qquad z=\exp(L^{24}).
+\]
+They satisfy $Y<y<z<N/5$ for large $N$. In this section $\ell$ denotes a prime.
+
+\subsection{Root counts for quadratic polynomials}
+We require uniformity in discriminants that may be large relative to $W$. This is the only place where we use the zero-free theorem of~\cite{qrh}.
+
+\begin{lemma}\label{roots}
+For every fixed $C>0$ and every nonsquare integer $\Delta$ with $|\Delta|\le N^C$,
+\[
+       \sum_{y<\ell\le z}\frac{1+(\Delta/\ell)}{\ell}
+                       \ge 20\log L-O_C(1),
+\]
+where $(\Delta/\ell)$ denotes the Legendre symbol.
+\end{lemma}
+
+\begin{proof}
+By quadratic reciprocity, the Kronecker symbol $\chi(n)=\big(\frac{4\Delta}{n}\big)$ is a Dirichlet character modulo $Q=4|\Delta|$ with $\chi(\ell)=(\Delta/\ell)$ at odd primes. It is nonprincipal because $\Delta$ is not a square. By~\cite[Theorem~1.1]{qrh}, $L(s,\chi)$ has no zeros in $\Re s>7/8$. It is holomorphic there, so $f(s)=\log L(s,\chi)$ has an analytic branch on $|s-2|<9/8$, normalized by the Euler product at $2$.
+
+On $|s-2|\le 1.10$ we have $|L(s,\chi)|\ll Q$ by partial summation, since character sums over initial intervals have absolute value at most $Q$. Hence $\Re f(s)\le\log Q+O(1)$. As $f(2)=O(1)$, the Borel--Carath\'eodory theorem gives
+\[
+               \max_{|s-2|\le1.05}|f(s)|\ll_C M .
+\]
+On $|s-2|\le1-1/L$, the Euler product gives $\lvert f(s)\rvert\le\log\zeta(1+1/L)\ll\log L$. Hadamard's three-circles theorem at radius $1+1/L$ now yields
+\[
+ \max_{|s-2|\le1+1/L}|f(s)|
+     \ll_C (\log L)^{1-\theta} M^\theta\ll_C\log L,\qquad
+ \theta=\frac{\log((1+1/L)/(1-1/L))}{\log(1.05/(1-1/L))}=O(1/L).
+\]
+Here $M^\theta=\exp(\theta L)=O(1)$. Put $\delta=L^{-23}$ and $\epsilon=L^{-3}$. A disk of radius $1/(2L)$ about any point of $[1+\delta,1+\epsilon]$ lies in $|s-2|\le 1+1/L$. Cauchy's estimate gives $|f'(s)|\ll_C L\log L$ on this segment. In particular
+\[
+             f(1+\delta)-f(1+\epsilon)=O_C(L^{-2}\log L)=o(1).
+\]
+
+Subtract the logarithms of the Euler products for $\zeta(s)L(s,\chi)$ at these two endpoints. Terms from prime powers of exponent at least two contribute $O(1)$ by absolute convergence. Since $\zeta(1+t)=t^{-1}+O(1)$ as $t\downarrow0$, we obtain
+\[
+ \sum_{\ell}(1+\chi(\ell))\big(\ell^{-1-\delta}-\ell^{-1-\epsilon}\big)
+          =\log(\epsilon/\delta)+O_C(1)=20\log L+O_C(1).
+\]
+For $\ell\le y$ each summand is at most $2\epsilon(\log\ell)/\ell$, giving a total of $O(\epsilon(\log y)^2)=o(1)$. The primes above $z$ contribute $O(z^{-\delta}/\delta)=O(L^{23}e^{-L})=o(1)$. Every remaining term is nonnegative and at most $(1+\chi(\ell))/\ell$, proving the lemma.
+\end{proof}
+
+\subsection{Prime values on a graph}
+Keep $W,u,\lambda$ as in Lemma~\ref{dispersion}.
+
+\begin{lemma}\label{graph}
+For every $R\in\Q[X]$ of degree at most two, the number of $0\le t<W$ with $u+t\in A$ and $H^u(t)=R(t)$ is less than $W\exp(-\lambda^{0.95})$.
+\end{lemma}
+
+\begin{proof}
+Suppose there are at least this many such times, called hits in this proof. Put
+\[
+       P(X)=q_{i+u}+d_{i+u}X+R(X),\qquad
+       D_0=\exp(5\lambda^{0.95}).
+\]
+Then $q_{i+u+t}=P(t)$ at every hit. All but at most $1+W/D_0$ hits have a next hit within $D_0$, since the intervening intervals are disjoint. In particular there are three consecutive hits $t_1<t_2<t_3$ with both spacings at most $D_0$. Interpolation at these integers gives a common positive denominator $D\le(2D_0)^3$ for the coefficients of $P$, by the Vandermonde determinant. The coefficients of $DP$ are bounded by $N^{O(1)}$ by~\eqref{central} and~\eqref{rates}. The polynomial is nonconstant.
+
+Write $A_2$ for the coefficient of $X^2$ in $P$. The difference between the second and first secant slopes on this triple equals $A_2(t_3-t_1)$. Both slopes are averages of consecutive gaps, which are nondecreasing and vary by at most $L^4(t_3-t_1)$ by~\eqref{retained} at $u+t_1$. Thus $0\le A_2\le L^4$. At each hit $t$ with next spacing $h\le D_0$, the slope $(P(t+h)-P(t))/h=P'(t)+A_2h$ differs from $d_{i+u+t}$ by at most $L^4h$. In particular
+\begin{equation}\label{derivative}
+        f=d_{i+u+t}-P'(t)\in D^{-1}\Z,\qquad |f|\le 2L^4D_0 .
+\end{equation}
+
+Set $k=\lfloor\lambda^{0.97}\rfloor$. At every such $t$ record its least nonnegative residue $t_0$ modulo $D$, the number $f$ and the block $C_k(i+u+t)$. The entries of this block sum to at most $L^4 k$ by~\eqref{retained}. The number of possible blocks is at most
+\[
+        \binom{\lfloor L^4k\rfloor+k}{k}
+                   \le \big(e(1+L^4)\big)^k .
+\]
+Together $t_0$ and $f$ have at most $\exp(O(\lambda^{0.95}))$ possibilities by~\eqref{derivative} and~\eqref{rates}. Hence the total number of records is at most $\exp(5k\log L)$ for large $N$.
+
+Fix one record that occurs. Write $t=t_0+Dn$ and let $h_a$ be the offset obtained from the recorded block by~\eqref{offset} at time $a$. At every occurrence of the record the polynomials
+\begin{equation}\label{forms}
+    G_a(n)=P(t_0+Dn)+a\big(P'(t_0+Dn)+f\big)+h_a,
+                      \qquad 0\le a<k,
+\end{equation}
+give the successive primes $q_{i+u+t+a}>z$. The substitution makes their nonconstant coefficients integral, and the occurrence at one integer $n$ makes their constant coefficients integral as well. They have height $N^{O(1)}$, the same degree and the same leading coefficient. They are distinct because their values are strictly increasing in $a$ at an occurrence.
+
+If any quadratic $G_a$ is reducible over $\Q$, it factors into two nonconstant integral linear polynomials by Gauss's lemma. A prime value forces one factor to equal $1$ or $-1$, giving at most four choices of $n$. Otherwise the $G_a$ are irreducible over $\Q$ and pairwise coprime, since no two are proportional.
+
+Sieve with the primes $y<\ell\le z$ except those dividing the common leading coefficient or any pairwise resultant. The product of the leading coefficient and all these resultants is nonzero and has logarithmic absolute value $O(k^2M)$ by the height and degree bounds. For each remaining $\ell$, the root sets are disjoint. Each linear polynomial has one root, and each quadratic has $1+(\Delta_a/\ell)$ roots, where its discriminant $\Delta_a$ is a nonsquare of size $N^{O(1)}$. Omitting the excluded primes costs $O(k^3M/y)=o(1)$ in the sum of these root formulas weighted by $1/\ell$.
+
+For each remaining $\ell$, let $\nu(\ell)$ count the roots of $\prod_{a<k}G_a$ modulo $\ell$. By Mertens' theorem,
+\[
+    \sum_{y<\ell\le z}\frac1\ell=\log\log z-\log\log y+O(1)=23\log L+O(1).
+\]
+Together with Lemma~\ref{roots}, this implies
+\begin{equation}\label{masssieve}
+   19k\log L\le \mu:=\sum_{\ell\ \mathrm{remaining}}\frac{\nu(\ell)}{\ell}
+          \le 50k\log L,\qquad 0\le\nu(\ell)\le 2k .
+\end{equation}
+
+All relevant $n$ belong to $[0,W)$ and avoid every root set, since the prime values in~\eqref{forms} exceed $z$. For any set $\mathcal J$ of sieve primes the Chinese remainder theorem gives
+\[
+ \left|\#\left\{0\le n<W:\ell\mid\prod_{a<k}G_a(n)
+                      \text{ for all }\ell\in\mathcal J\right\}
+       -W\prod_{\ell\in\mathcal J}\frac{\nu(\ell)}{\ell}\right|
+       \le \prod_{\ell\in\mathcal J}\nu(\ell).
+\]
+Truncate inclusion-exclusion at the least even integer $h\ge500k\log L$. Bonferroni's inequality bounds the surviving count by
+\begin{equation}\label{bonf}
+        W\left(e^{-\mu}+\sum_{j>h}\frac{\mu^j}{j!}\right)+(h+1)(2kz)^h .
+\end{equation}
+Indeed the full product is at most $e^{-\mu}$, and the elementary symmetric sum of order $j$ is at most $\mu^j/j!$. There are at most $z^j$ choices of $j$ primes, each contributing error at most $(2k)^j$.
+
+By~\eqref{masssieve}, $e\mu/j\le e/10$ for $j>h$. Using $j!\ge(j/e)^j$, the parenthesis in~\eqref{bonf} is at most $\exp(-18k\log L)$ for large $N$. The last term is $W^{o(1)}$, since
+\[
+       h\log(2kz)\ll\lambda^{0.97}(\log L)L^{24}=o(\lambda)
+\]
+by~\eqref{rates}. Thus each record occurs at most $W\exp(-17k\log L)$ times, including the reducible case. Summing over records and restoring the hits without a close successor bounds the total number of hits by
+\[
+          1+W/D_0+W\exp(-12k\log L)
+                     =o\big(W\exp(-\lambda^{0.95})\big),
+\]
+contrary to our assumption.
+\end{proof}
+
+\section{Determinants and residue distributions}\label{determinant}
+
+We use two forms of the determinant method of Bombieri and Pila~\cite{bp} and Heath-Brown~\cite{hb}. First, a determinant on five points reduces concentration on a curve of growing degree to the quadratic case of Lemma~\ref{graph}. Then we use a single larger determinant to control the residue distributions at all primes in a band.
+
+\subsection{Concentration on curves}
+At either scale of Lemma~\ref{dispersion} consider the points
+\begin{equation}\label{points}
+          (X_t,Z_t)=(t,H^u(t)),\qquad 0\le t<W,\quad u+t\in A .
+\end{equation}
+We have $0\le X_t<W$ and $0\le Z_t\le W^{2+o(1)}$. Indeed at scale $B$ we have $S(t)\le BL^2$ by admissibility, and at scale $b$ we have $H^u(t)\le L^4b^2$ by~\eqref{hbound}. The first coordinates are distinct.
+
+\begin{lemma}\label{curve}
+For every nonzero polynomial in $\Q[X,Z]$ of total degree at most $Y$, at most $W\exp(-\lambda^{0.94})$ of the points~\eqref{points} are zeros.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal S$ be the set of these zeros, which we may assume nonempty. Evaluate the $n=\binom{Y+2}{2}$ monomials of total degree at most $Y$ on $\mathcal S$. The resulting matrix has rank less than $n$. Hence there exists a nonzero polynomial $P\in\Z[X,Z]$ of total degree at most $Y$ vanishing on $\mathcal S$, with
+\begin{equation}\label{height}
+             \log\max|\operatorname{coeff}(P)|\ll Y^3\lambda.
+\end{equation}
+In fact, take independent columns spanning the column space and express one more column in that basis. Cramer's rule on a nonsingular minor and clearing its determinant give the coefficients as minors of order $O(Y^2)$, with entries bounded by $W^{O(Y)}$.
+
+There are at most $Y$ first coordinates $t$ for which $P(t,Z)$ vanishes identically, since each is a root of a fixed nonzero coefficient in $Z$. For each other point $(t,Z_t)\in\mathcal S$, take the least $a\ge1$ with $\partial_Z^aP(t,Z_t)\ne0$. Thus $a\le Y$ and
+\[
+    P_a(t,Z_t)=0,\qquad \partial_Z P_a(t,Z_t)\ne0,
+                      \qquad P_a=\partial_Z^{a-1}P .
+\]
+By~\eqref{height} and the coordinate bounds the nonzero derivative has logarithmic absolute value $O(Y^3\lambda)$. It has at most $O(Y^3)$ prime divisors in $[W^{0.90},2W^{0.90}]$. Since $Y=W^{o(1)}$, averaging over the primes in this interval gives a single prime $\ell$ for which at least half of these points have the indicated derivative nonzero modulo $\ell$.
+
+Group these latter points by $a$ and by their residue in $\F_\ell^2$. For each $a$ that occurs, $P_a$ is nonzero modulo $\ell$ and has at most $Y\ell$ zeros there, by the polynomial zero bound in two variables. There are at most $Y^2\ell$ groups.
+
+We claim that the evaluation determinant on any five points of the same group vanishes for each of the two lists of monomials
+\begin{equation}\label{columns}
+      (1,X,X^2,Z,X^3),\qquad (1,X,X^2,Z,XZ).
+\end{equation} To see this, center the coordinates at one integer point $(x_0,z_0)$ of the group. Write $\xi=X-x_0$ and $\eta=Z-z_0$, both multiples of $\ell$. There are coefficients $c_1,c_2,c_3\in\Z_{(\ell)}$, the rationals with denominator prime to $\ell$, such that throughout the group
+\begin{equation}\label{expansion}
+           \eta\equiv c_1\xi+c_2\xi^2+c_3\xi^3\pmod{\ell^4}.
+\end{equation}
+Indeed, substituting this polynomial for $\eta$ in $P_a(x_0+\xi,z_0+\eta)$, we can cancel the coefficients of $\xi,\xi^2,\xi^3$ successively by dividing by the unit $\partial_ZP_a(x_0,z_0)$. The resulting value is zero modulo $\ell^4$. The divided difference in the second coordinate between this solution and the actual one is a unit, since it reduces to the same derivative modulo $\ell$. This proves~\eqref{expansion}.
+
+Each evaluation row in~\eqref{columns} is therefore of the form
+\[
+             R_0+\xi R_1+\xi^2R_2+\xi^3R_3+\ell^4R,
+\]
+where the first four rows are fixed within the group and all entries lie in $\Z_{(\ell)}$. Each fixed row occurs at most once in a nonzero multilinear term, so the valuation of every such term is at least \mbox{$0+1+2+3+4=10$}. For either determinant $D_5$ we thus have
+\[
+         \ell^{10}\mid D_5,\qquad
+         |D_5|\le 5!\,W^{0+1+2+2+3+o(1)}< W^9\le\ell^{10},
+\]
+where the size bound follows from the five column bounds. This proves the claim.
+
+In a group of at least five points the columns $1,X,X^2,X^3$ are independent. The first vanishing in~\eqref{columns} gives $Z=R(X)$ for some $R\in\Q[X]$ of degree at most three throughout the group. If $\deg R=3$, the columns $1,X,X^2,Z$ span all cubics and lower degrees, and the second vanishing forces $XR(X)$ to agree with a cubic at five distinct arguments. This is impossible for a polynomial of degree four. Thus $\deg R\le2$.
+
+Any group with more than $2Y$ points now gives a polynomial identity $P(X,R(X))=0$, since its degree is at most $2Y$. There are at most $Y$ distinct such graphs, by viewing $P$ as a nonzero polynomial in $Z$ over $\Q(X)$. Lemma~\ref{graph} bounds their total contribution. Each remaining group contributes at most $2Y$ points. Accounting also for the omitted first coordinates and the choice of $\ell$ gives
+\[
+         |\mathcal S|\le Y+2\big(2Y^3\ell+YW\exp(-\lambda^{0.95})\big)
+                      \le W\exp(-\lambda^{0.94})
+\]
+for sufficiently large $N$, by~\eqref{rates}.
+\end{proof}
+
+\subsection{A determinant for the whole band}
+If many sampled points fall in the same class modulo $p$, their rows force a large $p$-adic valuation. Counting monomials in two variables explains the exponent $3/2$ in~\eqref{moment}.
+
+\begin{proof}[Proof of Lemma~\ref{dispersion}]
+Draw $n=\binom{Y+2}{2}$ independent times uniformly from $\mathcal T$. Let $\mathcal D$ be the integer determinant obtained by evaluating the $n$ monomials of degree at most $Y$ at the corresponding points~\eqref{points}.
+
+Suppose the first $a<n$ rows are linearly independent. Choose a nonzero rational polynomial of degree at most $Y$ vanishing at the corresponding $a$ points. If the next row lies in their span, the next point must also be a zero of this polynomial. Lemma~\ref{curve} and the size of $\mathcal T$ give, by a union bound over the first dependence,
+\begin{equation}\label{singular}
+        \Prob(\mathcal D=0)\le n\exp(-\lambda^{0.94}+\lambda^{0.93})
+                                  =o(Y^{-A_0})
+\end{equation}
+for every fixed $A_0>0$, by~\eqref{rates}. For $\mathcal D\ne0$ we have $\log|\mathcal D|\ll Y^3\lambda$ as in~\eqref{height}.
+
+For a prime $p\in\cP$, let $n_z$ be the number of sampled points in the class $z\in\F_p^2$. We claim that whenever $\mathcal D\ne0$,
+\begin{equation}\label{valuation}
+         \operatorname{ord}_p\mathcal D\ge c\sum_z n_z^{3/2}-C n
+\end{equation}
+for absolute constants $c,C>0$. Expand each evaluation row by the binomial theorem about a fixed integral representative of its residue class. The term of bidegree $(a,b)$ in the two increments is $p^{a+b}$ times an integer multiple of a row depending only on $z,a,b$. Within each class the pairs $(a,b)$ in a nonzero multilinear term must be distinct. There are $\binom{h+2}{2}$ nonnegative pairs with $a+b\le h$. Thus the sum of $a+b$ for $n_z$ distinct pairs is at least $c n_z^{3/2}-C n_z$, as is seen by taking $h=\lfloor\sqrt{n_z}/2\rfloor$. Summing the valuation contributions proves~\eqref{valuation}.
+
+Multiply~\eqref{valuation} by $\log p$ and sum over $\cP$. The sum of $\operatorname{ord}_p\mathcal D\log p$ is at most $\log|\mathcal D|$ for a nonzero determinant. Since $\sum_z n_z^{3/2}\le n^{3/2}$, the singular samples contribute at most
+\[
+          n^{3/2}\Prob(\mathcal D=0)\sum_{p\in\cP}\log p=o(1)
+\]
+to the expected sum, by~\eqref{singular}. By Jensen's inequality, \mbox{$\E n_z^{3/2}\ge(n\nu_p(z))^{3/2}$}. Thus
+\[
+       n^{3/2}\sum_{p\in\cP}(\log p)\,T(\nu_p)
+                 \ll Y^3\lambda+nY .
+\]
+Since $n\asymp Y^2$, $|\cP|\asymp Y/\log Y$ and $\log p\asymp\log Y$, division gives
+\[
+           \avp T(\nu_p)\ll\frac{Y^3\lambda+nY}{n^{3/2}Y}
+                                       \ll \lambda/Y .
+\]
+
+At scale $B$ take independent uniform $r,r'\in\mathcal T$. By the run bound, $\Prob(S(r)=S(r'))\ll M/|\mathcal T|$. When the difference is nonzero, its prime divisors satisfy $\sum_{p\mid S(r)-S(r')}\log p\le\log(BL^2)\ll\lambda$ by admissibility. Since $\sum_z\sigma_p(z)^2$ is the probability of equality modulo $p$, we obtain
+\[
+        \sum_{p\in\cP}(\log p)\sum_z\sigma_p(z)^2
+             \ll\lambda+\frac{YM\exp(\lambda^{0.93})}{B}\ll\lambda.
+\]
+This proves~\eqref{collision}.
+\end{proof}
+
+Lemma~\ref{dispersion} completes the proof of Proposition~\ref{test} by Section~\ref{local}. The incompatible bounds~\eqref{lower} and~\eqref{upper} in Section~\ref{entropy} finish the proof of Theorem~\ref{main}.
+
+\clearpage
+\section*{Acknowledgments}
+The authors used OpenAI's Codex AI system extensively in developing the proof, checking the estimates and preparing the manuscript.
+
+\begin{thebibliography}{9}
+\setlength{\parskip}{0pt}
+\setlength{\itemsep}{1pt}
+\bibitem{bp}
+E. Bombieri and J. Pila, \href{https://doi.org/10.1215/S0012-7094-89-05915-2}{The number of integral points on arcs and ovals}, \emph{Duke Math. J.} \textbf{59} (1989), no.~2, 337--357.
+\bibitem{eg}
+P. Erd\H os and R. L. Graham, \href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf}{\emph{Old and New Problems and Results in Combinatorial Number Theory}}, Monographies de L'Enseignement Math\'ematique, vol.~28, Universit\'e de Gen\`eve, Geneva, 1980.
+\bibitem{hb}
+D. R. Heath-Brown, \href{https://doi.org/10.2307/3062125}{The density of rational points on curves and surfaces}, with an appendix by J.-L. Colliot-Th\'el\`ene, \emph{Ann. of Math.} (2) \textbf{155} (2002), no.~2, 553--598.
+\bibitem{walks}
+OpenAI, \href{https://raw.githubusercontent.com/openai/math/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Bounded-Step-Walks-on-Gaussian-Primes-September-26-2026/paper.pdf}{\emph{Bounded-Step Walks on Gaussian Primes}}, preprint, 26 September 2026.
+\bibitem{qrh}
+OpenAI, \href{https://raw.githubusercontent.com/openai/math/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf}{\emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $\Re s>7/8$}}, preprint, 30 September 2026.
+\bibitem{richter}
+B. Richter, \href{https://doi.org/10.4064/aa-30-3-225-227}{\"Uber die Monotonie von Differenzenfolgen}, \emph{Acta Arith.} \textbf{30} (1976), no.~3, 225--227.
+\end{thebibliography}
+\par\bigskip
+\begingroup
+\small
+\begin{tabular}{@{}l@{\qquad}l@{}}
+ Will Howe        & \emailaddr{howew@purdue.edu}\\
+ Grant Huffman    & \emailaddr{huffma97@purdue.edu}\\
+ Jensen Kohlmeyer & \emailaddr{jenwin@purdue.edu}\\
+ Liam Kruer       & \emailaddr{kruerl@purdue.edu}
+\end{tabular}
+\par
+\endgroup
+\end{document}
