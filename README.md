@@ -24,7 +24,7 @@ The [finite bound](Lean/SharpResult.lean#L13-L20) and the [limit](Lean/Theorem45
 
 ## Attribution
 
-The mathematical paper is joint work of Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer. [Will Howe](https://github.com/H0W4RD-dev) initiated and directed the project and the Lean formalization. OpenAI Codex was used extensively to develop the argument, check the estimates, prepare the manuscript and implement the formal proof. The text was primarily AI-generated. A human has checked and understood part of the mathematical argument. The submission makes no claim of completed independent review.
+The mathematical paper is joint work of Will Howe, Grant Huffman, Jensen Kohlmeyer and Liam Kruer. [Will Howe](https://github.com/H0W4RD-dev) initiated and directed the project and the Lean formalization. OpenAI Codex was used extensively to develop the argument, check the estimates, prepare the manuscript and implement the formal proof. The text was primarily AI-generated. A human checked and understood the abstract. We have no confirmed human review of the proof or its formalization.
 
 The authors drew on preliminary work they shared on problem 455. The manuscript cites the entropy method for bounded-step walks on Gaussian primes and the analytic estimates used here. The [source credits](Lean/NOTICE.md) identify the inherited formalizations, their authors' notices, the revisions used and our modifications.
 
